@@ -1,0 +1,7 @@
+flutter Link: položaj dugmeta iz semantike [522.7019653320312, 95]
+flutter Link · Cmd+klik na „Deserti“: kartica pre [':8810/link/jelovnik'] → posle [':8810/link/jelovnik/deserti', ':8810/link/jelovnik']; tekuća adresa /link/jelovnik
+flutter Link · srednji taster na „Deserti“: kartica pre [':8810/link/jelovnik'] → posle [':8810/link/jelovnik/deserti', ':8810/link/jelovnik']; tekuća adresa /link/jelovnik
+flutter Link · običan klik na „Deserti“: kartica pre [':8810/link/jelovnik'] → posle [':8810/link/jelovnik/deserti']; tekuća adresa /link/jelovnik/deserti
+jaspr · Cmd+A: izabrano 435 znakova; „Pastrmka“ u izboru: da
+flutter · Cmd+A: izabrano 0 znakova; „Pastrmka“ u izboru: ne
+flutter SelectionArea · Cmd+A: izabrano 0 znakova; „Pastrmka“ u izboru: ne

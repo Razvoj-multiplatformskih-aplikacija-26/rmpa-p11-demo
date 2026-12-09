@@ -1,0 +1,15 @@
+--- /termini · Chrome/158.0.8127.108, headless, nov profil
+zadržan JavaScript ostrva: 1 zahtev (main.client.dart.js)
+pre klika: {"naslov": "Za 2 osobe", "termini": 7, "izbor": "2", "adresa": "/termini"}
+posle izbora 4 i klika, JavaScript i dalje zadržan: {"naslov": "Za 2 osobe", "termini": 7, "izbor": "4", "adresa": "/termini"}
+JavaScript pušten, 3 s kasnije: {"naslov": "Za 2 osobe", "termini": 7, "izbor": "4", "adresa": "/termini"}
+klik posle hidratacije, bez novog izbora: {"naslov": "Za 2 osobe", "termini": 7, "izbor": "4", "adresa": "/termini"}
+izbor 6 i klik posle hidratacije: {"naslov": "Za 6 osoba", "termini": 2, "izbor": "6", "adresa": "/termini"}
+--- /termini-forma · Chrome/158.0.8127.108, headless, nov profil
+zadržan JavaScript ostrva: 1 zahtev (main.client.dart.js)
+pre klika: {"naslov": "Za 2 osobe", "termini": 7, "izbor": "2", "adresa": "/termini-forma"}
+posle izbora 4 i klika, JavaScript i dalje zadržan: {"naslov": "Za 4 osobe", "termini": 5, "izbor": "4", "adresa": "/termini-forma?osobe=4"}
+zadržan zahtev više ne postoji: stranica je u međuvremenu zamenjena novom
+JavaScript pušten, 3 s kasnije: {"naslov": "Za 4 osobe", "termini": 5, "izbor": "4", "adresa": "/termini-forma?osobe=4"}
+klik posle hidratacije, bez novog izbora: {"naslov": "Za 4 osobe", "termini": 5, "izbor": "4", "adresa": "/termini-forma?osobe=4"}
+izbor 6 i klik posle hidratacije: {"naslov": "Za 6 osoba", "termini": 2, "izbor": "6", "adresa": "/termini-forma?osobe=4"}

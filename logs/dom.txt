@@ -1,0 +1,2 @@
+flutter · DOM sa senkama (shadow DOM): {"elementi":33,"canvas":["html > body > flutter-view > flt-glass-pane > flt-scene-host > flt-scene > flt-canvas-container > canvas 1280×713"],"senke":["flt-glass-pane"],"tekstoviSaPastrmka":0}
+jaspr · DOM sa senkama (shadow DOM): {"elementi":46,"canvas":[],"senke":[],"tekstoviSaPastrmka":1}

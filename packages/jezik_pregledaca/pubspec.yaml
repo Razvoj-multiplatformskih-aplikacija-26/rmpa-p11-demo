@@ -1,0 +1,7 @@
+name: jezik_pregledaca
+description: Reads the browser language through dart:html, the old web library.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0

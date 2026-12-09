@@ -1,0 +1,8 @@
+Chrome/158.0.8127.108: WasmGC probni modul True
+    _flutter.buildConfig: {"engine":"Chrome/158.0.0.0","cilj":["dart2wasm/skwasm","dart2js/canvaskit"]}
+    učitano: ["canvaskit/skwasm.wasm","canvaskit/skwasm.js","main.dart.mjs","main.dart.wasm"]
+isti build, config: {wasmAllowList: {blink: false}, verboseBuildSelection: true}:
+    konzola: Flutter Web: build dart2wasm/skwasm was skipped: Skwasm is disabled by your wasmAllowList configuration for browser engine "blink".
+    konzola: Injecting <script> tag. Using callback.
+    učitano: ["canvaskit/chromium/canvaskit.wasm","canvaskit/chromium/canvaskit.js","main.dart.js"]
+C={blink:!0,gecko:!1,webkit:!1,unknown:!1}

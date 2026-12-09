@@ -1,0 +1,64 @@
+jaspr · prvi HTML odgovor: 2454 B; „Pastrmka“ u njemu: da
+flutter · prvi HTML odgovor: 1546 B; „Pastrmka“ u njemu: ne
+kontrola: Jaspr <a href> · Cmd+klik na „Deserti“: kartica pre [':8801/jelovnik'] → posle [':8801/jelovnik/deserti', ':8801/jelovnik']; tekuća adresa /jelovnik
+kontrola: Jaspr <a href> · srednji taster na „Deserti“: kartica pre [':8801/jelovnik'] → posle [':8801/jelovnik/deserti', ':8801/jelovnik']; tekuća adresa /jelovnik
+kontrola: Jaspr <a href> · običan klik na „Deserti“: kartica pre [':8801/jelovnik'] → posle [':8801/jelovnik/deserti']; tekuća adresa /jelovnik/deserti
+flutter dugme: položaj dugmeta iz semantike [522.7019653320312, 95]
+flutter dugme · Cmd+klik na „Deserti“: kartica pre [':8810/jelovnik'] → posle [':8810/jelovnik/deserti']; tekuća adresa /jelovnik/deserti
+flutter dugme · srednji taster na „Deserti“: kartica pre [':8810/jelovnik'] → posle [':8810/jelovnik']; tekuća adresa /jelovnik
+flutter dugme · običan klik na „Deserti“: kartica pre [':8810/jelovnik'] → posle [':8810/jelovnik/deserti']; tekuća adresa /jelovnik/deserti
+flutter Link: položaj dugmeta iz semantike [522.7019653320312, 95]
+flutter Link · Cmd+klik na „Deserti“: kartica pre [':8810/link/jelovnik'] → posle [':8810/link/jelovnik/deserti', ':8810/link/jelovnik']; tekuća adresa /link/jelovnik
+flutter Link · srednji taster na „Deserti“: kartica pre [':8810/link/jelovnik'] → posle [':8810/link/jelovnik/deserti', ':8810/link/jelovnik']; tekuća adresa /link/jelovnik
+flutter Link · običan klik na „Deserti“: kartica pre [':8810/link/jelovnik'] → posle [':8810/link/jelovnik/deserti']; tekuća adresa /link/jelovnik/deserti
+jaspr · preuzeto do kraja učitavanja: 7 odgovora, 528123 B
+       211191 B  :8801/fonts/Inter-SemiBold.ttf
+       205289 B  :8801/fonts/Inter-Regular.ttf
+        56572 B  :8801/fonts/Fraunces72pt-SemiBold.ttf
+        49773 B  :8801/main.client.dart.js
+         2691 B  :8801/jelovnik
+         1984 B  :8801/favicon.ico
+jaspr · DOM: {"elementi": 46, "canvas": 0, "flutterView": 0, "tekstSadrziPastrmka": true}
+jaspr · Ctrl+F (window.find("Pastrmka")): True
+jaspr · Cmd+A: izabrano 435 znakova; „Pastrmka“ u izboru: da
+jaspr · stablo pristupačnosti (stranica): 94 čvorova koji se ne preskaču
+    RootWebArea: Jelovnik · Restoran
+    heading: Jelovnik
+    heading: Predjela
+    heading: Glavna jela
+    heading: Deserti
+    link: Ceo jelovnik
+    link: Deserti
+    link: Slobodni termini
+    ListMarker: • 
+    ListMarker: • 
+    ListMarker: • 
+    ListMarker: • 
+    ListMarker: • 
+    ListMarker: • 
+    čvor sa „Pastrmka“: da
+jaspr · Tab ×4: a „Ceo jelovnik“ → a „Deserti“ → a „Slobodni termini“ → body „Jelovnik
+      
+        Ceo je“
+flutter · preuzeto do kraja učitavanja: 20 odgovora, 10224696 B
+      5429003 B  :8810/canvaskit/chromium/canvaskit.wasm
+      2317216 B  :8810/main.dart.js
+       420616 B  :8810/assets/assets/fonts/Inter-Bold.ttf
+       419932 B  :8810/assets/assets/fonts/Inter-SemiBold.ttf
+       417488 B  :8810/assets/assets/fonts/Inter-Medium.ttf
+       411828 B  :8810/assets/assets/fonts/Inter-Regular.ttf
+flutter · DOM: {"elementi": 28, "canvas": 0, "flutterView": 1, "tekstSadrziPastrmka": false}
+flutter · Ctrl+F (window.find("Pastrmka")): False
+flutter · Cmd+A: izabrano 0 znakova; „Pastrmka“ u izboru: ne
+flutter · stablo pristupačnosti (pre uključivanja): 7 čvorova koji se ne preskaču
+    RootWebArea: Jelovnik · Restoran
+    button: Enable accessibility
+    čvor sa „Pastrmka“: ne
+flutter · Tab ×4: flt-semantics-placeholder „Enable accessibility“ → flutter-view „flutter-view flt-scene-host { “ → flutter-view „flutter-view flt-scene-host { “ → flutter-view „flutter-view flt-scene-host { “
+flutter · stablo pristupačnosti (posle „Enable accessibility“): 56 čvorova koji se ne preskaču
+    RootWebArea: Jelovnik · Restoran
+    button: Ceo jelovnik
+    button: Deserti
+    čvor sa „Pastrmka“: da
+flutter · posle uključivanja, Ctrl+F (window.find("Pastrmka")): True
+flutter (semantika uključena) · Tab ×4: flt-semantics „Ceo jelovnik“ → flt-semantics „Deserti“ → flt-semantics „Ceo jelovnik“ → flt-semantics „Deserti“

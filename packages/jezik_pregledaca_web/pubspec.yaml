@@ -1,0 +1,10 @@
+name: jezik_pregledaca_web
+description: Reads the browser language through package:web and dart:js_interop.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  web: ^1.1.0

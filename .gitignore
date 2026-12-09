@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+*.iml
+.dart_tool/
+build/
+.gradle/
+.kotlin/
+local.properties
+__pycache__/
+*.apk

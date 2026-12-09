@@ -1,0 +1,14 @@
+name: restoran
+description: Menu, free time slots and their Bloc, shared by the public pages, the island and the Flutter client.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  bloc: 9.2.1
+
+dev_dependencies:
+  lints: 6.1.0
+  test: 1.31.1
