@@ -12,6 +12,7 @@ Primer je jelovnik restorana i stranica sa slobodnim terminima. Isti jelovnik je
 - `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme (pitalica 2) i forma koja radi i pre hidratacije.
 - `flutter_dart_html/` i `packages/jezik_pregledaca/`: paket koji uvozi `dart:html` (pitalica 3).
 - `flutter_package_web/` i `packages/jezik_pregledaca_web/`: isti paket preko `package:web` i `dart:js_interop`.
+- `jaspr_dvaput/`: kopija Jaspr aplikacije u kojoj ostrvo čita jezik pregledača. Tri varijante ostrva su u `varijante/`.
 - `tool/`: skripte za merenje u Chrome-u kroz Chrome DevTools Protocol. `write_outputs.py` od logova pravi `outputs.md`.
 - `outputs.md`: doslovni izlazi svih merenja. Pune verzije su u `logs/`, a snimci ekrana u `screens/`.
 
@@ -109,3 +110,26 @@ flutter build web --release --wasm
 - Sa `--wasm` build padne: „Dart library 'dart:html' is not available on this platform.“
 - Bez `--wasm` build prođe, uz upozorenje iz probnog Wasm prevođenja.
 - Isti paket preko `package:web` prolazi i sa `--wasm`.
+
+## Isti kôd na VM-u i u pregledaču
+
+Jaspr ostrvo se izvršava dvaput: na serveru (Dart VM) pravi HTML, a u pregledaču se hidrira. U sve tri varijante ostrvo u `build()` čita `web.window.navigator.language`.
+
+```sh
+cd jaspr_dvaput
+dart pub get
+cp varijante/izbor_termina_a.dart lib/components/izbor_termina.dart
+jaspr build
+PORT=8802 ./build/jaspr/app
+curl -i http://127.0.0.1:8802/termini
+```
+
+Za varijante `b` i `c` kopira se odgovarajući fajl, pa se build i server pokrenu ponovo.
+
+| Varijanta | Uvoz | `jaspr build` | `GET /termini` |
+|---|---|---|---|
+| `a` | `package:web` | server se ne prevede: „Dart library 'dart:js_interop' is not available on this platform.“ | — |
+| `b` | `package:universal_web`, bez provere | prolazi | HTTP 500: „Cannot use web or js_interop apis on native platforms.“ |
+| `c` | `universal_web` i `kIsWeb` | prolazi | HTTP 200, „Jezik: nepoznat“; posle hidratacije u Chrome-u „Jezik: en-GB“ |
+
+`package:universal_web` je uslovni izvoz: u pregledaču daje `package:web`, a na VM-u praznu implementaciju čiji svaki poziv baca `UnsupportedError`.

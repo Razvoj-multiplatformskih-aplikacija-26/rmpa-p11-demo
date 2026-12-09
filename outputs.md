@@ -141,6 +141,31 @@ User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/201001
 --- Chrome: vidi wasm.txt
 ```
 
+## Isti kôd na VM-u i u pregledaču · Jaspr ostrvo čita jezik pregledača (`jaspr_dvaput`, tri varijante)
+
+```
+Jaspr 0.23.5, jaspr build; ostrvo IzborTermina u build() čita web.window.navigator.language
+
+A · import package:web/web.dart
+  korak „Compiling server executable“: web-1.1.1/lib/src/dom/accelerometer.dart:16:8: Error: Dart library 'dart:js_interop' is not available on this platform.
+  grešaka u ispisu: 7497
+  Error: AOT compilation failed
+  izlazni kôd: 254
+
+B · import package:universal_web/web.dart, bez provere
+  build: izlazni kôd: 0
+  curl /termini: HTTP 500 · curl /jelovnik: HTTP 200
+  u HTML-u na mestu ostrva: Error on building component: Unsupported operation: Cannot use web or js_interop apis on native platforms.
+  server: Error while building IzborTermina:
+  server: Unsupported operation: Cannot use web or js_interop apis on native platforms.
+  server: #1      window (package:universal_web/src/dom/html.dart:14589)
+
+C · universal_web i kIsWeb ? web.window.navigator.language : 'nepoznat'
+  build: izlazni kôd: 0
+  curl /termini: HTTP 200 · <p id="jezik">Jezik: nepoznat</p>
+  Chrome 158 posle hidratacije: <p id="jezik">Jezik: en-GB</p>
+```
+
 ## Pitalica 3 · `flutter build web --release --wasm` sa paketom koji uvozi `dart:html`
 
 ```

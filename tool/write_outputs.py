@@ -20,6 +20,7 @@ sections = [
     ('Demo 2 · ostrvo pre i posle hidratacije (`tool/ostrvo.py`)', log('ostrvo.txt')),
     ('Demo 3 · Wasm build u Chrome-u i povratak na JavaScript (`tool/wasm.py`)', log('wasm.txt')),
     ('Demo 3 · isti Wasm build u Safariju i Firefox-u, bez konfiguracije (`tool/pregledac.py`, server beleži zahteve)', log('pregledaci.txt')),
+    ('Isti kôd na VM-u i u pregledaču · Jaspr ostrvo čita jezik pregledača (`jaspr_dvaput`, tri varijante)', log('dvaput.txt')),
     ('Pitalica 3 · `flutter build web --release --wasm` sa paketom koji uvozi `dart:html`',
      build_log('dart_html_wasm.log', ['Error', 'error', 'import', 'dart:html', 'main.dart =>', 'izlazni', 'window', '^'])),
     ('Pitalica 3 · `flutter build web --release` (bez `--wasm`), isti paket',
