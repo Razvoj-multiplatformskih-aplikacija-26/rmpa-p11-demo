@@ -270,6 +270,64 @@ Tekst iz paketa restoran u izlazu prevodioca (Pastrmka iz jelovnik.dart, 18:00 i
   Jaspr ostrvo, dart2js (jaspr_jelovnik/build/jaspr/web/main.client.dart.js_1.part.js, 25529 B): Pastrmka: nema, 18:00: ima
 ```
 
+## Deljenje koda · isti test domena i TerminiBloc-a na četiri mete (`packages/restoran`, `dart test`)
+
+```
+$ dart test -p vm
+00:00 +0: loading test/termini_test.dart
+00:00 +0: test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+
+$ dart test -p chrome
+00:00 +0: loading test/termini_test.dart
+Compiled 12,055,792 input bytes (6,626,414 characters source) to 1,153,383 characters JavaScript in 1.31 seconds
+
+00:00 +0: test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+
+$ dart test -p chrome -c dart2wasm
+00:00 +0: [Chrome, Dart2Wasm] loading test/termini_test.dart
+Generated wasm module '$TMPDIR/dart_test_XaYN60/test_TPgo13/termini_test.dart.browser_test.dart.wasm', and JS init file '$TMPDIR/dart_test_XaYN60/test_TPgo13/termini_test.dart.browser_test.dart.mjs'.
+
+00:00 +0: [Chrome, Dart2Wasm] test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: [Chrome, Dart2Wasm] test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+
+$ dart test -p vm -c exe
+00:00 +0: [VM, Exe] loading test/termini_test.dart
+00:00 +0: [VM, Exe] test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: [VM, Exe] test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+```
+
+## Pitalice 3 i 5 · ista stranica jelovnika kao SSG, SSR i CSR; API promenjen posle build-a (`tool/rezimi.py`)
+
+```
+jaspr build, mode static: „✓ [SERVER] build ostrva“ 1x
+jaspr build, mode server: „✓ [SERVER] build ostrva“ 0x
+SSG i CSR: fajlove iz build_ssg i build_csr služi Python (http.server), bez Dart procesa; SSR: build_ssr/app
+API u 10:05: ["Pastrmka sa blitvom", "Teleća čorba", "Palačinke", "Pita sa višnjama"]
+--- bot za pregled linka: GET /, User-Agent „Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)“, bez JavaScript-a
+SSG: 529 B, „Pastrmka sa blitvom“: ima, „Pita sa višnjama“: nema
+SSR: 555 B, „Pastrmka sa blitvom“: ima, „Pita sa višnjama“: ima
+CSR: 178 B, „Pastrmka sa blitvom“: nema, „Pita sa višnjama“: nema
+SSR server, zahtev bota: „build ostrva“ 1x
+```
+
+## Pitalica 5 · `jaspr build` u statičkom režimu, API u stanju od 9:00 (`tool/rezimi_build.sh`)
+
+```
+Building jaspr for static rendering mode.
+✓ Completed building web assets.
+Preparing static rendering...
+Generating routes...
+(1/1) Generating route "/" ...
+✓ [SERVER] build ostrva
+Completed building project to /build/jaspr.
+```
+
 ## Stanje preko granice · `@client` sa parametrom `TerminiStanje` (`jaspr_dvaput`, varijanta d), `jaspr build`
 
 ```

@@ -1,0 +1,9 @@
+jaspr build, mode static: „✓ [SERVER] build ostrva“ 1x
+jaspr build, mode server: „✓ [SERVER] build ostrva“ 0x
+SSG i CSR: fajlove iz build_ssg i build_csr služi Python (http.server), bez Dart procesa; SSR: build_ssr/app
+API u 10:05: ["Pastrmka sa blitvom", "Teleća čorba", "Palačinke", "Pita sa višnjama"]
+--- bot za pregled linka: GET /, User-Agent „Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)“, bez JavaScript-a
+SSG: 529 B, „Pastrmka sa blitvom“: ima, „Pita sa višnjama“: nema
+SSR: 555 B, „Pastrmka sa blitvom“: ima, „Pita sa višnjama“: ima
+CSR: 178 B, „Pastrmka sa blitvom“: nema, „Pita sa višnjama“: nema
+SSR server, zahtev bota: „build ostrva“ 1x

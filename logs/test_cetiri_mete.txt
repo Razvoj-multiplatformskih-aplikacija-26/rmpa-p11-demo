@@ -1,0 +1,27 @@
+$ dart test -p vm
+00:00 +0: loading test/termini_test.dart
+00:00 +0: test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+
+$ dart test -p chrome
+00:00 +0: loading test/termini_test.dart
+Compiled 12,055,792 input bytes (6,626,414 characters source) to 1,153,383 characters JavaScript in 1.31 seconds
+
+00:00 +0: test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+
+$ dart test -p chrome -c dart2wasm
+00:00 +0: [Chrome, Dart2Wasm] loading test/termini_test.dart
+Generated wasm module '$TMPDIR/dart_test_XaYN60/test_TPgo13/termini_test.dart.browser_test.dart.wasm', and JS init file '$TMPDIR/dart_test_XaYN60/test_TPgo13/termini_test.dart.browser_test.dart.mjs'.
+
+00:00 +0: [Chrome, Dart2Wasm] test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: [Chrome, Dart2Wasm] test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!
+
+$ dart test -p vm -c exe
+00:00 +0: [VM, Exe] loading test/termini_test.dart
+00:00 +0: [VM, Exe] test/termini_test.dart: za šest osoba ostaju samo stolovi sa šest mesta
+00:00 +1: [VM, Exe] test/termini_test.dart: Bloc prelazi na termine za izabran broj osoba
+00:00 +2: All tests passed!

@@ -8,3 +8,4 @@ build/
 local.properties
 __pycache__/
 *.apk
+build_*/

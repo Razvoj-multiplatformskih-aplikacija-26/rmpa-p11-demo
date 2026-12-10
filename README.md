@@ -9,10 +9,11 @@ Primer je jelovnik restorana i stranica sa slobodnim terminima. Isti jelovnik je
 - `packages/restoran/`: Dart paket bez Fluttera. Sadrži jelovnik, slobodne termine i njihov Bloc. Koriste ga i Flutter i Jaspr.
 - `packages/design_tokens/`: boje, fontovi i razmaci kao obične vrednosti. Flutter od njih pravi `ThemeData`, a Jaspr CSS promenljive.
 - `flutter_jelovnik/`: Flutter veb aplikacija sa adresama bez `#`. Ruta `/jelovnik` koristi obično dugme, a `/link/jelovnik` widget `Link` i `SelectionArea`.
-- `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme (pitalica 3) i forma koja radi i pre hidratacije.
+- `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme (pitalica 4) i forma koja radi i pre hidratacije.
 - `flutter_dart_html/` i `packages/jezik_pregledaca/`: paket koji uvozi `dart:html` (pitalica 2).
 - `flutter_package_web/` i `packages/jezik_pregledaca_web/`: isti paket preko `package:web` i `dart:js_interop`.
 - `jaspr_dvaput/`: kopija Jaspr aplikacije u kojoj ostrvo čita jezik pregledača. Varijante ostrva su u `varijante/`: `a`–`c` za uvoz API-ja pregledača, `d` za parametar domenskog tipa.
+- `jaspr_rezimi/` i `jaspr_rezimi_client/`: ista stranica jelovnika, koja jela čita iz API-ja (`tool/api_jelovnik.py`, podaci u `podaci/`), napravljena kao SSG, SSR i CSR (pitalice 3 i 5). Ostrvo `Ocena` ispisuje „build ostrva“ pri svakom pozivu `build`.
 - `tool/`: skripte za merenje u Chrome-u kroz Chrome DevTools Protocol. `write_outputs.py` od logova pravi `outputs.md`.
 - `outputs.md`: doslovni izlazi svih merenja. Pune verzije su u `logs/`, a snimci ekrana u `screens/`.
 
@@ -128,6 +129,21 @@ flutter build web --release --wasm
 - Bez `--wasm` build prođe, uz upozorenje iz probnog Wasm prevođenja.
 - Isti paket preko `package:web` prolazi i sa `--wasm`.
 
+## Pitalice 3 i 5: SSG, SSR i CSR
+
+```sh
+tool/rezimi_build.sh
+python3 tool/rezimi.py . "$(mktemp -d)/profil"
+```
+
+`rezimi_build.sh` pokrene API sa jelovnikom od 9:00 i napravi tri build-a: `build_ssg` (`jaspr_rezimi`, `mode: static`), `build_ssr` (`mode: server`) i `build_csr` (`jaspr_rezimi_client`, `mode: client`). `rezimi.py` zatim doda „Pita sa višnjama“ u API, pokrene sva tri sajta i meri šta dobija bot bez JavaScript-a i šta vide dva gosta u Chrome-u.
+
+| Verzija | HTML koji bot dobije | „Pita sa višnjama“ za bota | „build ostrva“ |
+|---|---|---|---|
+| SSG | 529 B, jela iz 9:00 | nema | 1x pri `jaspr build`, 1x u pregledaču svakog gosta |
+| SSR | 555 B, jela iz 10:05 | ima | 1x na serveru po zahtevu, 1x u pregledaču svakog gosta |
+| CSR | 178 B, bez jela | nema; gost sa JavaScript-om je vidi | (bez ostrva) |
+
 ## Isti kôd na VM-u i u pregledaču
 
 Jaspr ostrvo se izvršava dvaput: na serveru (Dart VM) pravi HTML, a u pregledaču se hidrira. U sve tri varijante ostrvo u `build()` čita `web.window.navigator.language`.
@@ -181,7 +197,17 @@ Potrebni su `build_js`, `build_wasm` i `jaspr build` iz koraka „Gradnja“. Sk
 | `flutter_jelovnik` | 331 |
 | `jaspr_jelovnik` | 211 |
 
-Skripta ispisuje i udeo zajedničkog koda po klijentu (52 % i 63 %), ali on računa ceo paket `restoran`, iako Flutter jelovnik ne koristi slobodne termine; najveći zajednički deo su tokeni.
+Isti test domena (`packages/restoran/test/termini_test.dart`, pravilo termina i `TerminiBloc`) prolazi na četiri mete, svaki put „+2: All tests passed!“ (`logs/test_cetiri_mete.txt`):
+
+```sh
+cd packages/restoran
+dart test -p vm
+dart test -p vm -c exe
+dart test -p chrome
+dart test -p chrome -c dart2wasm
+```
+
+Skripta `deljenje.py` ispisuje i udeo zajedničkog koda po klijentu (52 % i 63 %), ali on računa ceo paket `restoran`, iako Flutter jelovnik ne koristi slobodne termine; najveći zajednički deo su tokeni.
 
 | Izlaz | Prevodilac | „Pastrmka“ | „18:00“ |
 |---|---|---|---|
