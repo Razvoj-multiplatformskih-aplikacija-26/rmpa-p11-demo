@@ -9,10 +9,10 @@ Primer je jelovnik restorana i stranica sa slobodnim terminima. Isti jelovnik je
 - `packages/restoran/`: Dart paket bez Fluttera. Sadrži jelovnik, slobodne termine i njihov Bloc. Koriste ga i Flutter i Jaspr.
 - `packages/design_tokens/`: boje, fontovi i razmaci kao obične vrednosti. Flutter od njih pravi `ThemeData`, a Jaspr CSS promenljive.
 - `flutter_jelovnik/`: Flutter veb aplikacija sa adresama bez `#`. Ruta `/jelovnik` koristi obično dugme, a `/link/jelovnik` widget `Link` i `SelectionArea`.
-- `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme (pitalica 2) i forma koja radi i pre hidratacije.
-- `flutter_dart_html/` i `packages/jezik_pregledaca/`: paket koji uvozi `dart:html` (pitalica 3).
+- `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme (pitalica 3) i forma koja radi i pre hidratacije.
+- `flutter_dart_html/` i `packages/jezik_pregledaca/`: paket koji uvozi `dart:html` (pitalica 2).
 - `flutter_package_web/` i `packages/jezik_pregledaca_web/`: isti paket preko `package:web` i `dart:js_interop`.
-- `jaspr_dvaput/`: kopija Jaspr aplikacije u kojoj ostrvo čita jezik pregledača. Tri varijante ostrva su u `varijante/`.
+- `jaspr_dvaput/`: kopija Jaspr aplikacije u kojoj ostrvo čita jezik pregledača. Varijante ostrva su u `varijante/`: `a`–`c` za uvoz API-ja pregledača, `d` za parametar domenskog tipa.
 - `tool/`: skripte za merenje u Chrome-u kroz Chrome DevTools Protocol. `write_outputs.py` od logova pravi `outputs.md`.
 - `outputs.md`: doslovni izlazi svih merenja. Pune verzije su u `logs/`, a snimci ekrana u `screens/`.
 
@@ -20,7 +20,7 @@ Potrebni su:
 - Flutter 3.47 (Dart 3.13) i Jaspr CLI 0.23.5 (`dart pub global activate jaspr_cli 0.23.5`);
 - za skripte u `tool/` Python 3 sa paketom `websocket-client` i Google Chrome. Putanja do Chrome-a je u `tool/cdp.py` i važi za macOS.
 
-Merenja su rađena 9. 12. 2026 na macOS-u: Chrome 158 bez glave, Safari 27.0.1 i Firefox 160.
+Merenja su rađena 9. i 10. 12. 2026 na macOS-u: Chrome 158 bez glave, Safari 27.0.1 i Firefox 160.
 
 ## Gradnja
 
@@ -78,6 +78,23 @@ Skripta zadrži `main.client.dart.js` (`Fetch.requestPaused`), izabere 4 osobe i
 - **Dugme bez forme:** klik pre hidratacije se izgubi. Stranica i dalje prikazuje termine za 2 osobe, a posle hidratacije `select` pokazuje 4.
 - **Forma:** pregledač pošalje `GET /termini-forma?osobe=4`, pa server vrati termine za 4 osobe.
 
+## Šta ostrvo menja u DOM-u
+
+```sh
+python3 tool/mutacije.py jaspr_jelovnik "$(mktemp -d)"
+```
+
+Skripta sama pokreće server na portu 8801, pa server iz koraka „Gradnja“ treba prvo zaustaviti. Na `/termini` posle hidratacije uključi `MutationObserver` nad `#ostrvo`, izabere 4 osobe i klikne. Kontrola ponovi isto sa zadržanim `main.client.dart.js`.
+
+| | Posle hidratacije | Kontrola, pre hidratacije |
+|---|---|---|
+| zapisa `MutationObserver`-a | 10 | 0 |
+| `<h2>` | isti element, tekst „Za 2 osobe“ → „Za 4 osobe“ | „Za 2 osobe“ |
+| `<li>` | od 7 ostaje 5, svih 5 su isti elementi sa novim tekstom; 2 uklonjena | 7 |
+| novi elementi | 0 | 0 |
+
+Jaspr zadrži element kada se tip i ključ komponente ne promene, a DOM čvoru menja samo tekst ili atribut koji se razlikuje.
+
 ## Demo 3: jedan Wasm build, tri pregledača
 
 ```sh
@@ -97,7 +114,7 @@ CEKAJ=40 python3 tool/pregledac.py open -a Firefox
 
 U Flutteru 3.47.6 `flutter_bootstrap.js` podrazumevano ima `wasmAllowList` `{blink: true, gecko: false, webkit: false}`.
 
-## Pitalica 3: `dart:html` i `--wasm`
+## Pitalica 2: `dart:html` i `--wasm`
 
 ```sh
 cd flutter_dart_html
@@ -133,3 +150,42 @@ Za varijante `b` i `c` kopira se odgovarajući fajl, pa se build i server pokren
 | `c` | `universal_web` i `kIsWeb` | prolazi | HTTP 200, „Jezik: nepoznat“; posle hidratacije u Chrome-u „Jezik: en-GB“ |
 
 `package:universal_web` je uslovni izvoz: u pregledaču daje `package:web`, a na VM-u praznu implementaciju čiji svaki poziv baca `UnsupportedError`.
+
+## Stanje preko granice
+
+```sh
+cd jaspr_dvaput
+cp varijante/izbor_termina_d.dart lib/components/izbor_termina.dart
+cp varijante/termini_stranica_d.dart lib/pages/termini_stranica.dart
+jaspr build
+dart run build_runner build --delete-conflicting-outputs
+git checkout -- lib
+```
+
+U varijanti `d` ostrvo dobija ceo `TerminiStanje` umesto broja osoba. Oba build-a padnu sa izlaznim kodom 1: „@client components only support parameters of primitive serializable types or types that define @decoder and @encoder methods. Failing parameter: [{required TerminiStanje pocetno}] in IzborTermina.new()“.
+
+U originalu `jaspr_builder` generiše oba kraja prelaza: `lib/main.server.options.dart` pretvara ostrvo u mapu `{'osobe': c.osobe, 'saFormom': c.saFormom}`, koju server upiše kao JSON u HTML, a `lib/main.client.options.dart` iz te mape ponovo pravi `IzborTermina`.
+
+## Deljenje koda
+
+```sh
+python3 tool/deljenje.py .
+```
+
+Potrebni su `build_js`, `build_wasm` i `jaspr build` iz koraka „Gradnja“. Skripta broji neprazne linije bez komentara po paketu i proverava da li izlaz svakog prevodioca sadrži tekst iz paketa `restoran`: „Pastrmka“ (jelovnik) i „18:00“ (slobodni termini).
+
+| | Linija |
+|---|---|
+| `packages/restoran` (domen) | 62 |
+| `packages/design_tokens` | 291 |
+| `flutter_jelovnik` | 331 |
+| `jaspr_jelovnik` | 211 |
+
+Skripta ispisuje i udeo zajedničkog koda po klijentu (52 % i 63 %), ali on računa ceo paket `restoran`, iako Flutter jelovnik ne koristi slobodne termine; najveći zajednički deo su tokeni.
+
+| Izlaz | Prevodilac | „Pastrmka“ | „18:00“ |
+|---|---|---|---|
+| `build_js/main.dart.js` | dart2js | ima | nema |
+| `build_wasm/main.dart.wasm` | dart2wasm | ima | nema |
+| `jaspr_jelovnik/build/jaspr/app` | AOT | ima | ima |
+| `jaspr_jelovnik/build/jaspr/web/main.client.dart.js_1.part.js` | dart2js, odložen deo | nema | ima |

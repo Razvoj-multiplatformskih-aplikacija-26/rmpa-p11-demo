@@ -1,0 +1,19 @@
+--- /termini, dugme bez forme, posle hidratacije · Chrome/158.0.8127.108, headless, nov profil
+pre klika: {"h2": "Za 2 osobe", "li": 7}
+posle izbora 4 i klika: {"h2": "Za 4 osobe", "h2_isti_element": true, "li": 5, "li_isti_elementi": 5}
+zapisa MutationObserver-a: 10
+  {"tip": "attributes", "cilj": "option", "roditelj": "select", "staro": "", "atribut": "selected"}
+  {"tip": "attributes", "cilj": "option", "roditelj": "select", "atribut": "selected"}
+  {"tip": "characterData", "cilj": "#text „Za 4 osobe“", "roditelj": "h2", "staro": "Za 2 osobe"}
+  {"tip": "characterData", "cilj": "#text „18:00 · sto 7“", "roditelj": "li", "staro": "18:00 · sto 3"}
+  {"tip": "characterData", "cilj": "#text „19:30 · sto 9“", "roditelj": "li", "staro": "18:00 · sto 7"}
+  {"tip": "characterData", "cilj": "#text „20:00 · sto 7“", "roditelj": "li", "staro": "19:30 · sto 2"}
+  {"tip": "characterData", "cilj": "#text „21:00 · sto 5“", "roditelj": "li", "staro": "19:30 · sto 9"}
+  {"tip": "characterData", "cilj": "#text „21:00 · sto 9“", "roditelj": "li", "staro": "20:00 · sto 7"}
+  {"tip": "childList", "cilj": "ul#termini", "roditelj": "div#ostrvo", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "roditelj": "div#ostrvo", "uklonjeno": ["li"]}
+--- kontrola: /termini, JavaScript ostrva zadržan (pre hidratacije) · Chrome/158.0.8127.108
+pre klika: {"h2": "Za 2 osobe", "li": 7}
+posle izbora 4 i klika: {"h2": "Za 2 osobe", "h2_isti_element": true, "li": 7, "li_isti_elementi": 7}
+zapisa MutationObserver-a: 0
+zadržan JavaScript ostrva: 1 zahtev

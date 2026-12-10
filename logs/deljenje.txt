@@ -1,0 +1,33 @@
+Neprazne linije bez komentara; generisani *.options.dart se ne broje.
+  packages/restoran/lib/restoran.dart: 3
+  packages/restoran/lib/src/jelovnik.dart: 21
+  packages/restoran/lib/src/slobodni_termini.dart: 21
+  packages/restoran/lib/src/termini_bloc.dart: 17
+packages/restoran/lib: 62
+  packages/design_tokens/lib/design_tokens.dart: 4
+  packages/design_tokens/lib/src/colors.dart: 190
+  packages/design_tokens/lib/src/motion.dart: 6
+  packages/design_tokens/lib/src/spacing.dart: 26
+  packages/design_tokens/lib/src/typography.dart: 65
+packages/design_tokens/lib: 291
+  flutter_jelovnik/lib/jelovnik_ekran.dart: 64
+  flutter_jelovnik/lib/main.dart: 34
+  flutter_jelovnik/lib/tema/status_colors.dart: 74
+  flutter_jelovnik/lib/tema/theme.dart: 159
+flutter_jelovnik/lib: 331
+  jaspr_jelovnik/lib/app.dart: 29
+  jaspr_jelovnik/lib/brend.dart: 36
+  jaspr_jelovnik/lib/main.client.dart: 7
+  jaspr_jelovnik/lib/main.server.dart: 15
+  jaspr_jelovnik/lib/components/izbor_termina.dart: 71
+  jaspr_jelovnik/lib/pages/jelovnik_stranica.dart: 37
+  jaspr_jelovnik/lib/pages/termini_stranica.dart: 16
+jaspr_jelovnik/lib: 211
+Flutter: zajedničko 353, svoje 331, udeo zajedničkog 52 %
+Jaspr: zajedničko 353, svoje 211, udeo zajedničkog 63 %
+
+Tekst iz paketa restoran u izlazu prevodioca (Pastrmka iz jelovnik.dart, 18:00 iz slobodni_termini.dart):
+  Flutter veb, dart2js (build_js/main.dart.js, 2317020 B): Pastrmka: ima, 18:00: nema
+  Flutter veb, dart2wasm (build_wasm/main.dart.wasm, 2244909 B): Pastrmka: ima, 18:00: nema
+  Jaspr server, AOT (jaspr_jelovnik/build/jaspr/app, 7684640 B): Pastrmka: ima, 18:00: ima
+  Jaspr ostrvo, dart2js (jaspr_jelovnik/build/jaspr/web/main.client.dart.js_1.part.js, 25529 B): Pastrmka: nema, 18:00: ima

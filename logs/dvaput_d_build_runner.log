@@ -1,0 +1,6 @@
+E jaspr_builder:client_module on lib/components/izbor_termina.dart:
+  @client components only support parameters of primitive serializable types or types that define @decoder and @encoder methods. Failing parameter: [{required TerminiStanje pocetno}] in IzborTermina.new()
+  0s jaspr_builder:client_module on 2350 inputs: 12 skipped, 2338 no-op
+  0s jaspr_builder:clients_bundle on 73 inputs: 73 no-op
+  0s jaspr_builder:server_options on 1 input; lib/main.server.dart
+build_runner izlazni kôd: 1

@@ -1,6 +1,6 @@
 # P11 · izlazi demoa i pitalica
 
-Mereno 9. 12. 2026 na macOS-u 27.0.1: Flutter 3.47.6 (Dart 3.13.5), Jaspr 0.23.5, Chrome 158.0.8127.108 bez glave. Serveri su lokalni i bez kompresije (Jaspr `build/jaspr/app`, Python server koji za nepoznatu putanju vraća `index.html`).
+Mereno 9. i 10. 12. 2026 na macOS-u 27.0.1: Flutter 3.47.6 (Dart 3.13.5), Jaspr 0.23.5, Chrome 158.0.8127.108 bez glave. Serveri su lokalni i bez kompresije (Jaspr `build/jaspr/app`, Python server koji za nepoznatu putanju vraća `index.html`).
 
 ## Demo 1 · isti jelovnik, dva veba (`tool/jelovnik.py`)
 
@@ -166,7 +166,7 @@ C · universal_web i kIsWeb ? web.window.navigator.language : 'nepoznat'
   Chrome 158 posle hidratacije: <p id="jezik">Jezik: en-GB</p>
 ```
 
-## Pitalica 3 · `flutter build web --release --wasm` sa paketom koji uvozi `dart:html`
+## Pitalica 2 · `flutter build web --release --wasm` sa paketom koji uvozi `dart:html`
 
 ```
 ../packages/jezik_pregledaca/lib/jezik_pregledaca.dart:1:8: Error: Dart library 'dart:html' is not available on this platform.
@@ -183,7 +183,7 @@ Error: Failed to compile application for the Web.
 izlazni kôd: 1
 ```
 
-## Pitalica 3 · `flutter build web --release` (bez `--wasm`), isti paket
+## Pitalica 2 · `flutter build web --release` (bez `--wasm`), isti paket
 
 ```
 Wasm dry run findings:
@@ -194,7 +194,7 @@ Consider addressing these issues to enable wasm builds. See docs for more info: 
 izlazni kôd: 0
 ```
 
-## Ispravka pitalice 3 · isti paket preko `package:web` i `dart:js_interop`, `flutter build web --release --wasm`
+## Ispravka pitalice 2 · isti paket preko `package:web` i `dart:js_interop`, `flutter build web --release --wasm`
 
 ```
 ✓ Built build/web
@@ -206,4 +206,89 @@ izlazni kôd: 0
 ```
 Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
 ✓ Built build/web
+```
+
+## Jaspr iznutra · šta ostrvo menja u DOM-u posle klika (`tool/mutacije.py`, MutationObserver)
+
+```
+--- /termini, dugme bez forme, posle hidratacije · Chrome/158.0.8127.108, headless, nov profil
+pre klika: {"h2": "Za 2 osobe", "li": 7}
+posle izbora 4 i klika: {"h2": "Za 4 osobe", "h2_isti_element": true, "li": 5, "li_isti_elementi": 5}
+zapisa MutationObserver-a: 10
+  {"tip": "attributes", "cilj": "option", "roditelj": "select", "staro": "", "atribut": "selected"}
+  {"tip": "attributes", "cilj": "option", "roditelj": "select", "atribut": "selected"}
+  {"tip": "characterData", "cilj": "#text „Za 4 osobe“", "roditelj": "h2", "staro": "Za 2 osobe"}
+  {"tip": "characterData", "cilj": "#text „18:00 · sto 7“", "roditelj": "li", "staro": "18:00 · sto 3"}
+  {"tip": "characterData", "cilj": "#text „19:30 · sto 9“", "roditelj": "li", "staro": "18:00 · sto 7"}
+  {"tip": "characterData", "cilj": "#text „20:00 · sto 7“", "roditelj": "li", "staro": "19:30 · sto 2"}
+  {"tip": "characterData", "cilj": "#text „21:00 · sto 5“", "roditelj": "li", "staro": "19:30 · sto 9"}
+  {"tip": "characterData", "cilj": "#text „21:00 · sto 9“", "roditelj": "li", "staro": "20:00 · sto 7"}
+  {"tip": "childList", "cilj": "ul#termini", "roditelj": "div#ostrvo", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "roditelj": "div#ostrvo", "uklonjeno": ["li"]}
+--- kontrola: /termini, JavaScript ostrva zadržan (pre hidratacije) · Chrome/158.0.8127.108
+pre klika: {"h2": "Za 2 osobe", "li": 7}
+posle izbora 4 i klika: {"h2": "Za 2 osobe", "h2_isti_element": true, "li": 7, "li_isti_elementi": 7}
+zapisa MutationObserver-a: 0
+zadržan JavaScript ostrva: 1 zahtev
+```
+
+## Deljenje koda · linije po paketu i tekst iz `restoran` u izlazu svakog prevodioca (`tool/deljenje.py`)
+
+```
+Neprazne linije bez komentara; generisani *.options.dart se ne broje.
+  packages/restoran/lib/restoran.dart: 3
+  packages/restoran/lib/src/jelovnik.dart: 21
+  packages/restoran/lib/src/slobodni_termini.dart: 21
+  packages/restoran/lib/src/termini_bloc.dart: 17
+packages/restoran/lib: 62
+  packages/design_tokens/lib/design_tokens.dart: 4
+  packages/design_tokens/lib/src/colors.dart: 190
+  packages/design_tokens/lib/src/motion.dart: 6
+  packages/design_tokens/lib/src/spacing.dart: 26
+  packages/design_tokens/lib/src/typography.dart: 65
+packages/design_tokens/lib: 291
+  flutter_jelovnik/lib/jelovnik_ekran.dart: 64
+  flutter_jelovnik/lib/main.dart: 34
+  flutter_jelovnik/lib/tema/status_colors.dart: 74
+  flutter_jelovnik/lib/tema/theme.dart: 159
+flutter_jelovnik/lib: 331
+  jaspr_jelovnik/lib/app.dart: 29
+  jaspr_jelovnik/lib/brend.dart: 36
+  jaspr_jelovnik/lib/main.client.dart: 7
+  jaspr_jelovnik/lib/main.server.dart: 15
+  jaspr_jelovnik/lib/components/izbor_termina.dart: 71
+  jaspr_jelovnik/lib/pages/jelovnik_stranica.dart: 37
+  jaspr_jelovnik/lib/pages/termini_stranica.dart: 16
+jaspr_jelovnik/lib: 211
+Flutter: zajedničko 353, svoje 331, udeo zajedničkog 52 %
+Jaspr: zajedničko 353, svoje 211, udeo zajedničkog 63 %
+
+Tekst iz paketa restoran u izlazu prevodioca (Pastrmka iz jelovnik.dart, 18:00 iz slobodni_termini.dart):
+  Flutter veb, dart2js (build_js/main.dart.js, 2317020 B): Pastrmka: ima, 18:00: nema
+  Flutter veb, dart2wasm (build_wasm/main.dart.wasm, 2244909 B): Pastrmka: ima, 18:00: nema
+  Jaspr server, AOT (jaspr_jelovnik/build/jaspr/app, 7684640 B): Pastrmka: ima, 18:00: ima
+  Jaspr ostrvo, dart2js (jaspr_jelovnik/build/jaspr/web/main.client.dart.js_1.part.js, 25529 B): Pastrmka: nema, 18:00: ima
+```
+
+## Stanje preko granice · `@client` sa parametrom `TerminiStanje` (`jaspr_dvaput`, varijanta d), `jaspr build`
+
+```
+Building jaspr for server rendering mode.
+[BUILDER] [ERROR] jaspr_builder:client_module on lib/components/i...
+[BUILDER] [ERROR] @client components only support parameters of p...
+[BUILDER] Failed to build with build_runner/aot in 3s; wrote 15 o...
+[BUILDER] Failed to build with build_runner/aot in 3s; wrote 15 outputs.
+[ERROR] FailureType: 1
+izlazni kôd: 1
+```
+
+## Stanje preko granice · ista varijanta, `dart run build_runner build` (puna poruka)
+
+```
+E jaspr_builder:client_module on lib/components/izbor_termina.dart:
+  @client components only support parameters of primitive serializable types or types that define @decoder and @encoder methods. Failing parameter: [{required TerminiStanje pocetno}] in IzborTermina.new()
+  0s jaspr_builder:client_module on 2350 inputs: 12 skipped, 2338 no-op
+  0s jaspr_builder:clients_bundle on 73 inputs: 73 no-op
+  0s jaspr_builder:server_options on 1 input; lib/main.server.dart
+build_runner izlazni kôd: 1
 ```
