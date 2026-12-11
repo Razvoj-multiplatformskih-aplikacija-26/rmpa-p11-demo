@@ -1,0 +1,12 @@
+$ dart compile wasm bin/main.dart -o out/main.wasm   (Dart 3.13.5, web 1.1.1)
+out/main.wasm 41191 B, out/main.mjs 10643 B
+uvozi u out/main.mjs za pozive iz bin/main.dart:
+      M: x0 => globalThis.JSON.stringify(x0),
+      cB: (x0,x1) => { x0.textContent = x1 },
+      dB: x0 => x0.body,
+      fB: x0 => x0.language,
+      gB: x0 => x0.navigator,
+
+$ dart compile js -O2 bin/main.dart -o out/main.js
+out/main.js 58741 B
+A.bn(A.bn(t.window).navigator).language

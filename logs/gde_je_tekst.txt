@@ -1,0 +1,6 @@
+$ jaspr build (mode: server), Jaspr 0.23.5; broj pojavljivanja teksta u svakom izlazu
+build/jaspr/app 7684640 B · web/main.client.dart.js 149203 B · web/main.client.dart.js_1.part.js 25529 B
+Slobodni termini       (stranica, h1)                               app:2  main.client.dart.js:0  part:0
+Izaberite broj osoba   (stranica, p)                                app:1  main.client.dart.js:0  part:0
+jelovnik/deserti       (stranica jelovnika, link)                   app:1  main.client.dart.js:0  part:0
+Broj osoba             (ostrvo IzborTermina, label)                 app:1  main.client.dart.js:0  part:1

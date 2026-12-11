@@ -1,0 +1,59 @@
+--- /termini, hidratacija ostrva · Chrome/159.0.8154.59, headless, nov profil
+{"pre_hidratacije": {"readyState": "interactive", "li": 7}, "isti_cvorovi": {"div": true, "select": true, "dugme": true, "h2": true, "li": "7 od 7"}, "elementi_u_main": {"pre": 19, "posle": 19, "novih": 0}}
+slušaoci na <button>: ['click']
+slušaoci na <select>: ['change']
+zapisa MutationObserver-a od readyState „interactive“: 46
+po vrsti: {"izmenjen tekst ili komentar": 3, "element skinut (pa vraćen isti)": 13, "element vraćen na mesto": 13, "uklonjen prazan tekst čvor (razmak iz HTML-a)": 17}
+  {"tip": "characterData", "cilj": "#comment"}
+  {"tip": "characterData", "cilj": "#text „Broj osoba “"}
+  {"tip": "childList", "cilj": "div", "uklonjeno": ["label"]}
+  {"tip": "childList", "cilj": "div", "dodato": ["label"]}
+  {"tip": "childList", "cilj": "label", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "characterData", "cilj": "#text (razmak)"}
+  {"tip": "childList", "cilj": "div", "uklonjeno": ["button"]}
+  {"tip": "childList", "cilj": "div", "dodato": ["button"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["div"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "dodato": ["div"]}
+  {"tip": "childList", "cilj": "div", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "div", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["h2"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "dodato": ["h2"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["li"]}
+  {"tip": "childList", "cilj": "ul#termini", "dodato": ["li"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["ul#termini"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "dodato": ["ul#termini"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "ul#termini", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "main", "uklonjeno": ["div#ostrvo"]}
+  {"tip": "childList", "cilj": "main", "dodato": ["div#ostrvo"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "div#ostrvo", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "main", "uklonjeno": ["#text (razmak)"]}
+  {"tip": "childList", "cilj": "main", "uklonjeno": ["#text (razmak)"]}
+--- kontrola: /termini, main.client.dart.js zadržan (bez hidratacije) · Chrome/159.0.8154.59
+{"pre_hidratacije": {"readyState": "interactive", "li": 7}, "isti_cvorovi": {"div": true, "select": true, "dugme": true, "h2": true, "li": "7 od 7"}, "elementi_u_main": {"pre": 19, "posle": 19, "novih": 0}}
+slušaoci na <button>: []
+slušaoci na <select>: []
+zapisa MutationObserver-a od readyState „interactive“: 0
+po vrsti: {}
+zadržan main.client.dart.js: 1 zahtev

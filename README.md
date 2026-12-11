@@ -9,11 +9,13 @@ Primer je jelovnik restorana i stranica sa slobodnim terminima. Isti jelovnik je
 - `packages/restoran/`: Dart paket bez Fluttera. Sadrži jelovnik, slobodne termine i njihov Bloc. Koriste ga i Flutter i Jaspr.
 - `packages/design_tokens/`: boje, fontovi i razmaci kao obične vrednosti. Flutter od njih pravi `ThemeData`, a Jaspr CSS promenljive.
 - `flutter_jelovnik/`: Flutter veb aplikacija sa adresama bez `#`. Ruta `/jelovnik` koristi obično dugme, a `/link/jelovnik` widget `Link` i `SelectionArea`.
-- `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme (pitalica 4) i forma koja radi i pre hidratacije.
-- `flutter_dart_html/` i `packages/jezik_pregledaca/`: paket koji uvozi `dart:html` (pitalica 2).
+- `jaspr_jelovnik/`: Jaspr 0.23.5 u režimu server. Ima jelovnik i stranicu `/termini` sa ostrvom (`@client`), u dve varijante: dugme bez forme i forma koja radi i pre hidratacije.
+- `flutter_dart_html/` i `packages/jezik_pregledaca/`: paket koji uvozi `dart:html`.
 - `flutter_package_web/` i `packages/jezik_pregledaca_web/`: isti paket preko `package:web` i `dart:js_interop`.
 - `jaspr_dvaput/`: kopija Jaspr aplikacije u kojoj ostrvo čita jezik pregledača. Varijante ostrva su u `varijante/`: `a`–`c` za uvoz API-ja pregledača, `d` za parametar domenskog tipa.
-- `jaspr_rezimi/` i `jaspr_rezimi_client/`: ista stranica jelovnika, koja jela čita iz API-ja (`tool/api_jelovnik.py`, podaci u `podaci/`), napravljena kao SSG, SSR i CSR (pitalice 3 i 5). Ostrvo `Ocena` ispisuje „build ostrva“ pri svakom pozivu `build`.
+- `jaspr_rezimi/` i `jaspr_rezimi_client/`: ista stranica jelovnika, koja jela čita iz API-ja (`tool/api_jelovnik.py`, podaci u `podaci/`), napravljena kao SSG, SSR i CSR (pitalice 2 i 3). Ostrvo `Ocena` ispisuje „build ostrva“ pri svakom pozivu `build`.
+- `wasm_primer/`: WebAssembly modul od 44 B napisan ručno (`napravi.py`, tekstualni oblik u `saberi.wat`) i `pokreni.mjs`, koji ga pokrene u Node-u i proveri modul sa greškom.
+- `interop_primer/`: jedan poziv API-ja pregledača kroz `package:web` i jedan kroz `@JS`, za poređenje izlaza dart2js i dart2wasm.
 - `tool/`: skripte za merenje u Chrome-u kroz Chrome DevTools Protocol. `write_outputs.py` od logova pravi `outputs.md`.
 - `outputs.md`: doslovni izlazi svih merenja. Pune verzije su u `logs/`, a snimci ekrana u `screens/`.
 
@@ -21,7 +23,7 @@ Potrebni su:
 - Flutter 3.47 (Dart 3.13) i Jaspr CLI 0.23.5 (`dart pub global activate jaspr_cli 0.23.5`);
 - za skripte u `tool/` Python 3 sa paketom `websocket-client` i Google Chrome. Putanja do Chrome-a je u `tool/cdp.py` i važi za macOS.
 
-Merenja su rađena 9. i 10. 12. 2026 na macOS-u: Chrome 158 bez glave, Safari 27.0.1 i Firefox 160.
+Merenja su rađena 9.–11. 12. 2026 na macOS-u: Chrome 158 i 159 bez glave, Safari 27.0.1, Firefox 160 i Node 22.16.
 
 ## Gradnja
 
@@ -53,6 +55,7 @@ python3 tool/bez_blink.py
 python3 tool/jelovnik.py screens/jelovnik "$(mktemp -d)"
 python3 tool/jelovnik.py screens/jelovnik "$(mktemp -d)" link
 python3 tool/dom.py "$(mktemp -d)"
+python3 tool/prenos.py "$(mktemp -d)"
 ```
 
 Skripta servira `build_js` na portu 8810 i obe stranice otvara u Chrome-u.
@@ -64,12 +67,13 @@ Skripta servira `build_js` na portu 8810 i obe stranice otvara u Chrome-u.
 | Ctrl+F („Pastrmka“) | nalazi | ne nalazi |
 | Cmd+A | 435 znakova | 0 |
 | Cmd+klik na „Deserti“ | nova kartica | ista kartica |
-| preuzeto do kraja učitavanja | 7 odgovora, 528 123 B | 20 odgovora, 10 224 696 B |
+| preuzeto, bez kompresije (`tool/prenos.py`) | 7 odgovora, 1 090 714 B | 20 odgovora, 10 220 904 B |
+| preneto mrežom | 528 123 B (fontovi i JS kroz gzip) | 10 224 696 B (bez kompresije) |
 | stablo pristupačnosti | 94 čvora | 7, a 56 posle „Enable accessibility“ |
 
-Sa widget-om `Link` Cmd+klik otvara novu karticu.
+Sa widget-om `Link` Cmd+klik otvara novu karticu. Jaspr server statičke fajlove šalje kroz gzip (`shelf_gzip`), a Python server bez kompresije, pa se porede raspakovani bajtovi.
 
-## Demo 2: ostrvo pre i posle hidratacije
+## Ostrvo pre i posle hidratacije
 
 ```sh
 python3 tool/ostrvo.py screens/ostrvo "$(mktemp -d)"
@@ -96,7 +100,7 @@ Skripta sama pokreće server na portu 8801, pa server iz koraka „Gradnja“ tr
 
 Jaspr zadrži element kada se tip i ključ komponente ne promene, a DOM čvoru menja samo tekst ili atribut koji se razlikuje.
 
-## Demo 3: jedan Wasm build, tri pregledača
+## Jedan Wasm build, tri pregledača
 
 ```sh
 python3 tool/wasm.py "$(mktemp -d)"
@@ -115,7 +119,7 @@ CEKAJ=40 python3 tool/pregledac.py open -a Firefox
 
 U Flutteru 3.47.6 `flutter_bootstrap.js` podrazumevano ima `wasmAllowList` `{blink: true, gecko: false, webkit: false}`.
 
-## Pitalica 2: `dart:html` i `--wasm`
+## `dart:html` i `--wasm`
 
 ```sh
 cd flutter_dart_html
@@ -129,7 +133,7 @@ flutter build web --release --wasm
 - Bez `--wasm` build prođe, uz upozorenje iz probnog Wasm prevođenja.
 - Isti paket preko `package:web` prolazi i sa `--wasm`.
 
-## Pitalice 3 i 5: SSG, SSR i CSR
+## Pitalice 2 i 3: SSG, SSR i CSR
 
 ```sh
 tool/rezimi_build.sh
@@ -143,6 +147,44 @@ python3 tool/rezimi.py . "$(mktemp -d)/profil"
 | SSG | 529 B, jela iz 9:00 | nema | 1x pri `jaspr build`, 1x u pregledaču svakog gosta |
 | SSR | 555 B, jela iz 10:05 | ima | 1x na serveru po zahtevu, 1x u pregledaču svakog gosta |
 | CSR | 178 B, bez jela | nema; gost sa JavaScript-om je vidi | (bez ostrva) |
+
+## WebAssembly: modul od 44 B
+
+```sh
+cd wasm_primer
+python3 napravi.py
+node pokreni.mjs
+```
+
+`napravi.py` zapiše `saberi.wasm` (funkcija `saberi`: `local.get`, `local.get`, `i32.add`) i `saberi_los.wasm`, kojem nedostaje drugi `local.get`. `pokreni.mjs` pozove `saberi(2, 3)` i dobije 5. Za drugi modul `WebAssembly.validate` vrati `false`, a `WebAssembly.compile` baci „not enough arguments on the stack for i32.add (need 2, got 1)“. Na kraju prebroji uvoze Flutter-ovog `build_wasm/main.dart.wasm` (iz koraka „Gradnja“): 507 JavaScript funkcija iz `main.dart.mjs`.
+
+## JS interop: šta prevodilac napravi od `package:web`
+
+```sh
+cd interop_primer
+dart pub get
+dart compile wasm bin/main.dart -o out/main.wasm
+dart compile js -O2 bin/main.dart -o out/main.js
+```
+
+`web.window.navigator.language` u `out/main.js` postaje `….navigator).language`. U `out/main.mjs` za Wasm modul postaje uvoz `gB: x0 => x0.navigator` i `fB: x0 => x0.language`, a `@JS('JSON.stringify')` postaje `M: x0 => globalThis.JSON.stringify(x0)`.
+
+## Hidratacija: isti čvorovi i slušaoci
+
+```sh
+python3 tool/hidratacija.py jaspr_jelovnik "$(mktemp -d)"
+```
+
+Skripta pre nego što se izvrši JavaScript (`readyState` „interactive“) zapamti DOM čvorove ostrva na `/termini`, a posle hidratacije ih uporedi i pročita slušaoce događaja (`DOMDebugger.getEventListeners`). Kontrola ponovi isto sa zadržanim `main.client.dart.js`.
+
+| | Posle hidratacije | Kontrola |
+|---|---|---|
+| elementi u `<main>` | 19 pre i 19 posle, novih 0 | 19 i 19 |
+| isti čvorovi | `div`, `select`, `button`, `h2`, 7 od 7 `li` | isti |
+| slušaoci | `button`: `click`, `select`: `change` | nema |
+| `MutationObserver` | 17 uklonjenih praznih tekst čvorova, 2 izmenjena teksta i 1 komentar, 13 elemenata skinuto i vraćeno na isto mesto | 0 zapisa |
+
+U `logs/gde_je_tekst.txt` je koji tekst završi u kom izlazu `jaspr build`: tekst stranice samo u `build/jaspr/app`, tekst ostrva i u odloženom delu `main.client.dart.js_1.part.js`.
 
 ## Isti kôd na VM-u i u pregledaču
 

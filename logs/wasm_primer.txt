@@ -1,0 +1,8 @@
+izvozi: [{"name":"saberi","kind":"function"}]
+uvozi: []
+saberi(2, 3) = 5
+validate(saberi_los.wasm) = false
+CompileError: WebAssembly.compile(): Compiling function #0 failed: not enough arguments on the stack for i32.add (need 2, got 1) @+40
+main.dart.wasm: 2244909 B, uvoza 5397, izvoza 12
+uvozi po modulu: {"_/function":507,"skwasm/function":192,"Math/function":8,"skwasmWrapper/function":1,"wasm:js-string/function":9,"/global":4678,"WebAssembly/tag":1,"ffi/memory":1}
+primeri uvoza: _.B, _.C, _.D, _.E

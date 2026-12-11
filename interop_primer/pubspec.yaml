@@ -1,0 +1,10 @@
+name: interop_primer
+description: One call to a browser API through package:web, compiled with dart2js and dart2wasm.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  web: 1.1.1

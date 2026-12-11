@@ -1,0 +1,29 @@
+jaspr · 7 odgovora · preneto 528123 B · raspakovano 1090714 B
+       419744 B raspakovano     211191 B preneto   gzip  :8801/fonts/Inter-SemiBold.ttf
+       411640 B raspakovano     205289 B preneto   gzip  :8801/fonts/Inter-Regular.ttf
+       149203 B raspakovano      49773 B preneto   gzip  :8801/main.client.dart.js
+       105824 B raspakovano      56572 B preneto   gzip  :8801/fonts/Fraunces72pt-SemiBold.ttf
+         2454 B raspakovano       2691 B preneto      -  :8801/jelovnik
+         1558 B raspakovano       1984 B preneto   gzip  :8801/favicon.ico
+          291 B raspakovano        623 B preneto      -  :8801/fonts.css
+flutter · 20 odgovora · preneto 10224696 B · raspakovano 10220904 B
+      5428806 B raspakovano    5429003 B preneto      -  :8810/canvaskit/chromium/canvaskit.wasm
+      2317020 B raspakovano    2317216 B preneto      -  :8810/main.dart.js
+       420428 B raspakovano     420616 B preneto      -  :8810/assets/assets/fonts/Inter-Bold.ttf
+       419744 B raspakovano     419932 B preneto      -  :8810/assets/assets/fonts/Inter-SemiBold.ttf
+       417300 B raspakovano     417488 B preneto      -  :8810/assets/assets/fonts/Inter-Medium.ttf
+       411640 B raspakovano     411828 B preneto      -  :8810/assets/assets/fonts/Inter-Regular.ttf
+       171676 B raspakovano     171864 B preneto      -  :8810/assets/fonts/fallback/Roboto-Regular.ttf
+       109196 B raspakovano     109384 B preneto      -  :8810/assets/assets/fonts/Fraunces72pt-SemiBoldItalic.ttf
+       105824 B raspakovano     106012 B preneto      -  :8810/assets/assets/fonts/Fraunces72pt-SemiBold.ttf
+       104316 B raspakovano     104504 B preneto      -  :8810/assets/assets/fonts/Fraunces72pt-Italic.ttf
+       102392 B raspakovano     102580 B preneto      -  :8810/assets/assets/fonts/Fraunces72pt-Bold.ttf
+        95960 B raspakovano      96147 B preneto      -  :8810/assets/assets/fonts/Fraunces72pt-Regular.ttf
+        86226 B raspakovano      86420 B preneto      -  :8810/canvaskit/chromium/canvaskit.js
+        13203 B raspakovano      13397 B preneto      -  :8810/flutter_bootstrap.js
+         7736 B raspakovano       7922 B preneto      -  :8810/assets/fonts/MaterialIcons-Regular.otf
+         5292 B raspakovano       5479 B preneto      -  :8810/icons/Icon-192.png
+         1546 B raspakovano       1733 B preneto      -  :8810/jelovnik
+          928 B raspakovano       1121 B preneto      -  :8810/manifest.json
+          917 B raspakovano       1103 B preneto      -  :8810/favicon.png
+          754 B raspakovano        947 B preneto      -  :8810/assets/FontManifest.json
